@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "IowaLiquorSales"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "49b6710c-a0de-4aeb-9c48-b1168b7d425c"
+  }
+}
