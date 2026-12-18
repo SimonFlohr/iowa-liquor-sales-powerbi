@@ -1,0 +1,223 @@
+table iowa_liquor_sales_2026_1263_rows_part_0001
+	lineageTag: 01cf5976-eae4-42e4-adbc-e111c1f439d4
+
+	column invoice_id
+		dataType: string
+		lineageTag: 8a07f818-885f-4728-91f2-3de160880834
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordered_on
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8e06e5fe-4b1e-43cd-b82c-4fe178997022
+		summarizeBy: none
+		sourceColumn: ordered_on
+
+		variation Variation
+			isDefault
+			relationship: 2b875248-fbac-4bf0-a826-75fd3c9c1c56
+			defaultHierarchy: LocalDateTable_a54a71a0-2508-4e9f-8872-591746f47cd8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column store_no
+		dataType: string
+		lineageTag: 002de8b0-d737-47b1-a567-a9b9d85938a0
+		summarizeBy: none
+		sourceColumn: store_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: eb3afc46-37cb-47fd-aadd-f173cad20599
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_address
+		dataType: string
+		lineageTag: 677e0539-d2e6-417b-ba4f-825ea06ed22a
+		summarizeBy: none
+		sourceColumn: store_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_city
+		dataType: string
+		lineageTag: 3e0a275a-2fe9-495e-899d-9f2d94313bff
+		summarizeBy: none
+		sourceColumn: store_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_zip_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 859c7cd4-ab48-4e72-b5e8-e8ae16045748
+		summarizeBy: sum
+		sourceColumn: store_zip_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column county_fips_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b869789-799f-48ca-9905-e4f33a71d883
+		summarizeBy: sum
+		sourceColumn: county_fips_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column county_name
+		dataType: string
+		lineageTag: a8c59c0b-4b27-4002-963b-28c83ea6b119
+		summarizeBy: none
+		sourceColumn: county_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 7422a03c-d238-4b0c-b1e3-5781563e7a43
+		summarizeBy: sum
+		sourceColumn: category_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		lineageTag: 0ce9dd91-2800-4822-aa71-8e6aaa2bbd45
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_number
+		dataType: int64
+		formatString: 0
+		lineageTag: eef218c8-73e7-4213-87c3-f0221ded332f
+		summarizeBy: sum
+		sourceColumn: vendor_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_name
+		dataType: string
+		lineageTag: c781ed9f-9246-42a0-822a-e37d417bc475
+		summarizeBy: none
+		sourceColumn: vendor_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_no
+		dataType: string
+		lineageTag: 4d17777c-b378-4d9f-8a08-5c5e06fc40d0
+		summarizeBy: none
+		sourceColumn: item_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column im_desc
+		dataType: string
+		lineageTag: 871a0c59-1ed0-4b38-afac-9050c7ab0375
+		summarizeBy: none
+		sourceColumn: im_desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column pack
+		dataType: int64
+		formatString: 0
+		lineageTag: 538e3b92-8aa1-4af4-a31e-ae2f6fe8207b
+		summarizeBy: sum
+		sourceColumn: pack
+
+		annotation SummarizationSetBy = Automatic
+
+	column bottle_volume_ml
+		dataType: int64
+		formatString: 0
+		lineageTag: 629838ba-4f8b-43ab-b393-bc3ede4b21db
+		summarizeBy: sum
+		sourceColumn: bottle_volume_ml
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_bottle_cost
+		dataType: double
+		lineageTag: 75ead208-14a6-409a-a17e-1d427821f7ed
+		summarizeBy: sum
+		sourceColumn: state_bottle_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column state_bottle_retail
+		dataType: double
+		lineageTag: 8f84f33e-6fbf-4668-8c07-0155a9739dc7
+		summarizeBy: sum
+		sourceColumn: state_bottle_retail
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sales_bottles
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d92414b-389f-4ed3-9d5e-a2152372150b
+		summarizeBy: sum
+		sourceColumn: sales_bottles
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_dollars
+		dataType: double
+		lineageTag: 4e849ae6-8ec5-40ba-9f4f-5888b91c5649
+		summarizeBy: sum
+		sourceColumn: sales_dollars
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sales_liters
+		dataType: int64
+		formatString: 0
+		lineageTag: fa5edb37-d025-41e3-9278-2dd7617d482c
+		summarizeBy: sum
+		sourceColumn: sales_liters
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_gallons
+		dataType: double
+		lineageTag: 929f6569-d230-4ab3-b281-d75b8398dbc3
+		summarizeBy: sum
+		sourceColumn: sales_gallons
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition iowa_liquor_sales_2026_1263_rows_part_0001 = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("Y:\da\iowa-liquor-sales-powerbi\data\liquor_2026\iowa_liquor_sales_2026_1263_rows_part_0001.csv"), [Delimiter = ",", Columns = 23, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"invoice_id", type text}, {"ordered_on", type date}, {"store_no", type text}, {"store_name", type text}, {"store_address", type text}, {"store_city", type text}, {"store_zip_code", Int64.Type}, {"county_fips_code", Int64.Type}, {"county_name", type text}, {"category_code", Int64.Type}, {"category_name", type text}, {"vendor_number", Int64.Type}, {"vendor_name", type text}, {"item_no", type text}, {"im_desc", type text}, {"pack", Int64.Type}, {"bottle_volume_ml", Int64.Type}, {"state_bottle_cost", type number}, {"state_bottle_retail", type number}, {"sales_bottles", Int64.Type}, {"sales_dollars", type number}, {"sales_liters", Int64.Type}, {"sales_gallons", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

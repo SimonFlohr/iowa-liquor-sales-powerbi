@@ -9,7 +9,13 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
+annotation PBI_QueryOrder = ["iowa_liquor_sales_2026_1263_rows_part_0001"]
+
 annotation PBI_ProTooling = ["DevMode"]
+
+ref table iowa_liquor_sales_2026_1263_rows_part_0001
+ref table DateTableTemplate_28fb0fa7-4f94-476e-88de-22e4d814d058
+ref table LocalDateTable_a54a71a0-2508-4e9f-8872-591746f47cd8
 
 ref cultureInfo en-US
 

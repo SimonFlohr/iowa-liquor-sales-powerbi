@@ -1,0 +1,5 @@
+relationship 2b875248-fbac-4bf0-a826-75fd3c9c1c56
+	joinOnDateBehavior: datePartOnly
+	fromColumn: iowa_liquor_sales_2026_1263_rows_part_0001.ordered_on
+	toColumn: LocalDateTable_a54a71a0-2508-4e9f-8872-591746f47cd8.Date
+
