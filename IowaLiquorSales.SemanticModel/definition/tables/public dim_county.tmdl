@@ -1,0 +1,36 @@
+table 'public dim_county'
+	lineageTag: fcec8b95-c6a0-4662-8771-2d3f05c97847
+
+	column county_name
+		dataType: string
+		lineageTag: e57baeb0-2038-46cb-98b4-b3d5ae7c4bc5
+		summarizeBy: none
+		sourceColumn: county_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column county_label
+		dataType: string
+		lineageTag: 73feba4b-39ed-4457-bc54-4ccf05fa2975
+		summarizeBy: none
+		sourceColumn: county_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column county_fips_code
+		dataType: string
+		lineageTag: 51c498e0-eb02-40ad-98f6-aff89171035d
+		summarizeBy: none
+		sourceColumn: county_fips_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public dim_county' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("192.168.4.27", "iowa_liquor"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "dim_county"]}[Data]
+				in
+				  #"Navigation 1"
+

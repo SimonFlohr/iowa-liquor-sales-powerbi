@@ -1,0 +1,169 @@
+table 'public fact_sales'
+	lineageTag: a04e8435-affc-48ed-918b-84b61dec738f
+
+	column sale_line_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3fbb3ddf-8b7b-4801-8627-4eeb81e705af
+		summarizeBy: sum
+		sourceColumn: sale_line_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column invoice_id
+		dataType: string
+		lineageTag: c4d6e1fa-0d50-4877-bb0c-bcdd282dd1b0
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordered_on
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 7a751296-7712-4d31-a6d7-22e92c924a14
+		summarizeBy: none
+		sourceColumn: ordered_on
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column store_no
+		dataType: string
+		isHidden
+		lineageTag: abfbfbf5-7c58-408d-b503-453d0f95039d
+		summarizeBy: none
+		sourceColumn: store_no
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column county_name
+		dataType: string
+		isHidden
+		lineageTag: 9dd33a0a-419a-4ec9-b45b-5986f6d35121
+		summarizeBy: none
+		sourceColumn: county_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_no
+		dataType: string
+		isHidden
+		lineageTag: 9225e8e8-47a3-4314-8ef3-dc929b07ba5a
+		summarizeBy: none
+		sourceColumn: item_no
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_code
+		dataType: string
+		isHidden
+		lineageTag: 73e19d59-69d8-4109-871c-944ff382b11e
+		summarizeBy: none
+		sourceColumn: category_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_number
+		dataType: string
+		isHidden
+		lineageTag: fe409f31-ce2d-4788-b292-f77b1cb2fc90
+		summarizeBy: none
+		sourceColumn: vendor_number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_bottle_cost
+		dataType: double
+		lineageTag: 5ba1a99f-3332-4cac-8ab3-d632910ca12a
+		summarizeBy: sum
+		sourceColumn: state_bottle_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column state_bottle_retail
+		dataType: double
+		lineageTag: f72e5963-4e0a-4bc3-abef-d3d907336523
+		summarizeBy: sum
+		sourceColumn: state_bottle_retail
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sales_bottles
+		dataType: int64
+		formatString: 0
+		lineageTag: ce0a2a53-75d3-4334-87a6-8a3767ce88e9
+		summarizeBy: sum
+		sourceColumn: sales_bottles
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_dollars
+		dataType: double
+		lineageTag: 7f6c0f2d-a433-4595-86dc-2e1e288947e6
+		summarizeBy: sum
+		sourceColumn: sales_dollars
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sales_liters
+		dataType: double
+		lineageTag: a36ab73c-a61d-4313-981d-bee072b87469
+		summarizeBy: sum
+		sourceColumn: sales_liters
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sales_gallons
+		dataType: double
+		lineageTag: ea549d2e-a10e-40fc-b3a4-bcf8e1615a55
+		summarizeBy: sum
+		sourceColumn: sales_gallons
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_return
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: addf26d3-e3d0-4a91-b115-b5ea88123381
+		summarizeBy: none
+		sourceColumn: is_return
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public fact_sales' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("192.168.4.27", "iowa_liquor"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "fact_sales"]}[Data]
+				in
+				  #"Navigation 1"
+

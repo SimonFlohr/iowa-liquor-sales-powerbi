@@ -1,5 +1,36 @@
-relationship 2b875248-fbac-4bf0-a826-75fd3c9c1c56
-	joinOnDateBehavior: datePartOnly
-	fromColumn: iowa_liquor_sales_2026_1263_rows_part_0001.ordered_on
-	toColumn: LocalDateTable_a54a71a0-2508-4e9f-8872-591746f47cd8.Date
+relationship 97a2922d-f01f-4279-8e31-64e005caea20
+	fromColumn: 'public fact_sales'.category_code
+	toColumn: 'public dim_category'.category_code
+
+	annotation PBI_IsFromSource = FS
+
+relationship 03b17722-c907-4ed0-91a3-3569453c6bdc
+	fromColumn: 'public fact_sales'.county_name
+	toColumn: 'public dim_county'.county_name
+
+	annotation PBI_IsFromSource = FS
+
+relationship b3b66ca8-cc66-4440-a04a-8f8a0f2f4589
+	fromColumn: 'public fact_sales'.ordered_on
+	toColumn: 'public dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 892effc1-6aff-4201-993e-514c85722c13
+	fromColumn: 'public fact_sales'.item_no
+	toColumn: 'public dim_item'.item_no
+
+	annotation PBI_IsFromSource = FS
+
+relationship f91b47f8-487f-4c76-97a6-a1e668d26168
+	fromColumn: 'public fact_sales'.store_no
+	toColumn: 'public dim_store'.store_no
+
+	annotation PBI_IsFromSource = FS
+
+relationship f977cf68-1862-4f5f-af91-ebcf9c763134
+	fromColumn: 'public fact_sales'.vendor_number
+	toColumn: 'public dim_vendor'.vendor_number
+
+	annotation PBI_IsFromSource = FS
 

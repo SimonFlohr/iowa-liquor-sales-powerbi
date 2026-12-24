@@ -1,0 +1,46 @@
+table 'public dim_item'
+	lineageTag: f618ebc9-e221-4c05-a107-6bc2cca82a14
+
+	column item_no
+		dataType: string
+		lineageTag: 7844727b-f0d7-4e8c-95b8-705a568be682
+		summarizeBy: none
+		sourceColumn: item_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_description
+		dataType: string
+		lineageTag: 628a7010-0c39-43a2-8550-3c40989c2993
+		summarizeBy: none
+		sourceColumn: item_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column pack
+		dataType: int64
+		formatString: 0
+		lineageTag: 28c1850e-e732-4e9e-80d5-ff77ad4323a1
+		summarizeBy: none
+		sourceColumn: pack
+
+		annotation SummarizationSetBy = Automatic
+
+	column bottle_volume_ml
+		dataType: int64
+		formatString: 0
+		lineageTag: fe93995f-9508-4228-bffa-cf436cd8a879
+		summarizeBy: none
+		sourceColumn: bottle_volume_ml
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public dim_item' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("192.168.4.27", "iowa_liquor"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "dim_item"]}[Data]
+				in
+				  #"Navigation 1"
+

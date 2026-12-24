@@ -1,0 +1,28 @@
+table 'public dim_category'
+	lineageTag: da205929-08df-45c8-adcc-011bd21f294c
+
+	column category_code
+		dataType: string
+		lineageTag: 809fe748-0973-4c40-a9b4-0ec88b3c252c
+		summarizeBy: none
+		sourceColumn: category_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		lineageTag: ec41101d-7423-47cb-adc2-5216e030d987
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public dim_category' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("192.168.4.27", "iowa_liquor"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "dim_category"]}[Data]
+				in
+				  #"Navigation 1"
+

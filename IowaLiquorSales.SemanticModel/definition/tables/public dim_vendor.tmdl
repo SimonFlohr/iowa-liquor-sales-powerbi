@@ -1,0 +1,28 @@
+table 'public dim_vendor'
+	lineageTag: 2d3c4ee8-24b9-4052-a421-c57aec933bab
+
+	column vendor_number
+		dataType: string
+		lineageTag: 8e1e77b3-b3f2-43e1-83d7-584d9f10462b
+		summarizeBy: none
+		sourceColumn: vendor_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_name
+		dataType: string
+		lineageTag: 226a4ba4-ea3d-44c4-9ce2-5f18f8c67faf
+		summarizeBy: none
+		sourceColumn: vendor_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public dim_vendor' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("192.168.4.27", "iowa_liquor"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "dim_vendor"]}[Data]
+				in
+				  #"Navigation 1"
+

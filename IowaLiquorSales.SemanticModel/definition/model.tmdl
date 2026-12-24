@@ -9,13 +9,17 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["iowa_liquor_sales_2026_1263_rows_part_0001"]
+annotation PBI_QueryOrder = ["public dim_category","public dim_county","public dim_date","public dim_item","public dim_store","public dim_vendor","public fact_sales"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
-ref table iowa_liquor_sales_2026_1263_rows_part_0001
-ref table DateTableTemplate_28fb0fa7-4f94-476e-88de-22e4d814d058
-ref table LocalDateTable_a54a71a0-2508-4e9f-8872-591746f47cd8
+ref table 'public dim_category'
+ref table 'public dim_county'
+ref table 'public dim_date'
+ref table 'public dim_item'
+ref table 'public dim_store'
+ref table 'public dim_vendor'
+ref table 'public fact_sales'
 
 ref cultureInfo en-US
 

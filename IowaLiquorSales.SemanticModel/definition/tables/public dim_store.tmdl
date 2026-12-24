@@ -1,0 +1,52 @@
+table 'public dim_store'
+	lineageTag: 05b936a6-564a-4bfe-a4c2-c7577fd99fda
+
+	column store_no
+		dataType: string
+		lineageTag: b9cc282e-e349-4ffd-ac9d-f0b312afabba
+		summarizeBy: none
+		sourceColumn: store_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: 4b743ed4-6fa7-4fe3-a76b-d05700c96b32
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_address
+		dataType: string
+		lineageTag: 2345f6be-e5b3-472d-9497-1e9b57ce60fc
+		summarizeBy: none
+		sourceColumn: store_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_city
+		dataType: string
+		lineageTag: 93b79f5a-3ee1-4cb7-bcf7-578d6fefee34
+		summarizeBy: none
+		sourceColumn: store_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_zip_code
+		dataType: string
+		lineageTag: c3cd4b9d-4672-4fb3-b619-dd273587d340
+		summarizeBy: none
+		sourceColumn: store_zip_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public dim_store' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("192.168.4.27", "iowa_liquor"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "dim_store"]}[Data]
+				in
+				  #"Navigation 1"
+

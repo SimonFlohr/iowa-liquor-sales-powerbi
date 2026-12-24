@@ -5,25 +5,103 @@
       "ordinal": 0,
       "scrollPosition": {
         "x": 0,
-        "y": 0
+        "y": 65.555555555555557
       },
       "nodes": [
         {
           "location": {
-            "x": 0,
+            "x": 281.5789277563951,
             "y": 0
           },
-          "nodeIndex": "iowa_liquor_sales_2026_1263_rows_part_0001",
-          "nodeLineageTag": "01cf5976-eae4-42e4-adbc-e111c1f439d4",
+          "nodeIndex": "public dim_category",
+          "nodeLineageTag": "da205929-08df-45c8-adcc-011bd21f294c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 623.75872735023972,
+            "y": 380.77809735736753
+          },
+          "nodeIndex": "public dim_county",
+          "nodeLineageTag": "fcec8b95-c6a0-4662-8771-2d3f05c97847",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 50.045851802664629,
+            "y": 404.54177241413242
+          },
+          "nodeIndex": "public dim_date",
+          "nodeLineageTag": "75e32cd1-9a79-4923-96f3-a27c19c1d8ca",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 8.8888888888888857,
+            "y": 109.0608935613818
+          },
+          "nodeIndex": "public dim_item",
+          "nodeLineageTag": "f618ebc9-e221-4c05-a107-6bc2cca82a14",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 353.14049561400788,
+            "y": 585.20662146255142
+          },
+          "nodeIndex": "public dim_store",
+          "nodeLineageTag": "05b936a6-564a-4bfe-a4c2-c7577fd99fda",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 609.23201708569081,
+            "y": 1.4418313825294717
+          },
+          "nodeIndex": "public dim_vendor",
+          "nodeLineageTag": "2d3c4ee8-24b9-4052-a421-c57aec933bab",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 337.0789838569425,
+            "y": 182.25580586695014
+          },
+          "nodeIndex": "public fact_sales",
+          "nodeLineageTag": "a04e8435-affc-48ed-918b-84b61dec738f",
           "size": {
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 7
         }
       ],
       "name": "All tables",
-      "zoomValue": 100,
+      "zoomValue": 90,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

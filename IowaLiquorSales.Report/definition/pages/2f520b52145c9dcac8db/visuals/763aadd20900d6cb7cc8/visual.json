@@ -1,38 +1,19 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
-  "name": "955ac9671bc715996022",
+  "name": "763aadd20900d6cb7cc8",
   "position": {
-    "x": 0,
+    "x": 10,
     "y": 0,
-    "z": 1,
-    "height": 1079.7546012269938,
-    "width": 895.21472392638032,
-    "tabOrder": 1
+    "z": 0,
+    "height": 253.33333333333334,
+    "width": 336.66666666666669,
+    "tabOrder": 0
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "cardVisual",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "iowa_liquor_sales_2026_1263_rows_part_0001"
-                    }
-                  },
-                  "Property": "category_name"
-                }
-              },
-              "queryRef": "iowa_liquor_sales_2026_1263_rows_part_0001.category_name",
-              "nativeQueryRef": "category_name",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
+        "Data": {
           "projections": [
             {
               "field": {
@@ -41,7 +22,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "iowa_liquor_sales_2026_1263_rows_part_0001"
+                          "Entity": "public fact_sales"
                         }
                       },
                       "Property": "sales_dollars"
@@ -50,8 +31,8 @@
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(iowa_liquor_sales_2026_1263_rows_part_0001.sales_dollars)",
-              "nativeQueryRef": "Sum of sales_dollars"
+              "queryRef": "Sum(public fact_sales.sales_dollars)",
+              "nativeQueryRef": "sales_dollars"
             }
           ]
         }
@@ -65,7 +46,7 @@
                   "Column": {
                     "Expression": {
                       "SourceRef": {
-                        "Entity": "iowa_liquor_sales_2026_1263_rows_part_0001"
+                        "Entity": "public fact_sales"
                       }
                     },
                     "Property": "sales_dollars"
@@ -85,28 +66,14 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "732e4e1d4b6bc04c2c19",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "iowa_liquor_sales_2026_1263_rows_part_0001"
-              }
-            },
-            "Property": "category_name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b6eee01cace0a81da703",
+        "name": "7e722b878a2737b5e632",
         "field": {
           "Aggregation": {
             "Expression": {
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "iowa_liquor_sales_2026_1263_rows_part_0001"
+                    "Entity": "public fact_sales"
                   }
                 },
                 "Property": "sales_dollars"
