@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["public dim_category","public dim_county","public dim_date","public dim_item","public dim_store","public dim_vendor","public fact_sales"]
+annotation PBI_QueryOrder = ["public dim_category","public dim_county","public dim_date","public dim_item","public dim_store","public dim_vendor","public fact_sales","_Measures"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -20,6 +20,7 @@ ref table 'public dim_item'
 ref table 'public dim_store'
 ref table 'public dim_vendor'
 ref table 'public fact_sales'
+ref table _Measures
 
 ref cultureInfo en-US
 

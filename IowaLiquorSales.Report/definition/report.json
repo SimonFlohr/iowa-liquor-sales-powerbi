@@ -9,6 +9,15 @@
         "page": "2.4.0"
       },
       "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "ReportThemeDark",
+      "reportVersionAtImport": {
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
+      },
+      "type": "SharedResources"
     }
   },
   "objects": {
@@ -35,6 +44,11 @@
           "name": "Fluent2-CY26SU12",
           "path": "BaseThemes/Fluent2-CY26SU12.json",
           "type": "BaseTheme"
+        },
+        {
+          "name": "ReportThemeDark",
+          "path": "BuiltInThemes/ReportThemeDark.json",
+          "type": "CustomTheme"
         }
       ]
     }

@@ -1,0 +1,75 @@
+table _Measures
+	lineageTag: 86e1f675-dd14-4d0a-8e0a-98cdd0c96287
+
+	measure 'Total Sales' = SUM('public fact_sales'[sales_dollars])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 76a0eb18-ed0a-4293-85fe-b867d9f140e0
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Bottles' = SUM('public fact_sales'[sales_bottles])
+		formatString: #,0
+		lineageTag: f6e33d38-ba67-4a08-8cd0-c0424a694ed3
+
+	measure 'Total Invoices' = DISTINCTCOUNT('public fact_sales'[invoice_id])
+		formatString: #,0
+		lineageTag: 2a9b85fa-9523-4d73-a9ec-7e66c142f2d8
+
+	measure 'Avg Order Value' = DIVIDE([Total Sales], [Total Invoices])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e26a61d4-ab9b-426e-8ece-984c4e419131
+
+	measure 'Sales Prior Year' =
+			
+			VAR LastSaleDate =
+			    CALCULATE(MAX('public fact_sales'[ordered_on]), ALL('public fact_sales'))
+			RETURN
+			CALCULATE(
+			    [Total Sales],
+			    SAMEPERIODLASTYEAR('public dim_date'[date_key]),
+			    KEEPFILTERS('public dim_date'[date_key] <= EDATE(LastSaleDate, -12))
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 1cb3f057-22d9-4811-b37f-817f95c27a94
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sales YoY %' =
+			
+			DIVIDE([Total Sales] - [Sales Prior Year], [Sales Prior Year])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 106629e5-2e10-44e3-8087-25b34d6a7003
+
+	measure 'Category Share %' =
+			
+			DIVIDE(
+			    [Total Sales],
+			    CALCULATE([Total Sales], REMOVEFILTERS('public dim_category'))
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 618b2068-c123-48f5-98be-c86f3dc610cd
+
+	measure 'Avg Price per Bottle' = DIVIDE([Total Sales], [Total Bottles])
+		lineageTag: fa3880e9-e099-46c3-b597-0908a55a4a51
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: cb869137-1062-4d87-ad6f-33a7fa406f91
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t])
+				in
+				  Source
+

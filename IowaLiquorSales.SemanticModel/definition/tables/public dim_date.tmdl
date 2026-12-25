@@ -18,10 +18,10 @@ table 'public dim_date'
 		dataType: int64
 		formatString: 0
 		lineageTag: d719d04b-3b35-4191-915e-477e953c58fc
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: year
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column quarter
 		dataType: int64
