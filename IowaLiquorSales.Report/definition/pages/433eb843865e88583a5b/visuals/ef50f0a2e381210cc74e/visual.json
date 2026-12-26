@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "ef50f0a2e381210cc74e",
+  "position": {
+    "x": 25.518341307814993,
+    "y": 1030.9409888357256,
+    "z": 10000,
+    "height": 23.476874003189792,
+    "width": 1868.96331738437,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Note",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "11pt",
+                      "color": "#666666"
+                    }
+                  },
+                  {
+                    "value": ": 2026 data covers Jan-Nov; prior-year comparisons are capped at Nov 30 for apples-to-apples YoY.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#666666"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

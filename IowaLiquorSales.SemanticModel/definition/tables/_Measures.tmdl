@@ -50,9 +50,8 @@ table _Measures
 		lineageTag: 618b2068-c123-48f5-98be-c86f3dc610cd
 
 	measure 'Avg Price per Bottle' = DIVIDE([Total Sales], [Total Bottles])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: fa3880e9-e099-46c3-b597-0908a55a4a51
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column Column1
 		dataType: string
